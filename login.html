@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Wayfinder</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#162839",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "primary-container": "#2c3e50",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-['Inter'] min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <div class="p-8">
+            <div class="flex flex-col items-center mb-8">
+                <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                    <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">explore</span>
+                </div>
+                <h1 class="text-2xl font-bold text-primary">Admin Portal</h1>
+                <p class="text-gray-500 mt-2">Please sign in to your account</p>
+            </div>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">person</span>
+                        <input type="text" id="username" name="username" required
+                            class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-gray-800"
+                            placeholder="Enter username">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">lock</span>
+                        <input type="password" id="password" name="password" required
+                            class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-gray-800"
+                            placeholder="Enter password">
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="hidden p-3 bg-red-50 text-red-600 text-sm rounded-lg flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">error</span>
+                    <span id="errorText"></span>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg hover:bg-primary/90 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 group">
+                    Sign In
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </button>
+            </form>
+        </div>
+        
+        <div class="bg-gray-50 p-6 text-center border-t border-gray-100">
+            <a href="index.html" class="text-primary font-semibold hover:underline flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">arrow_back</span>
+                Back to Homepage
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+
+            try {
+                const response = await fetch('backend/admin_login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    window.location.href = 'admin.html';
+                } else {
+                    errorDiv.classList.remove('hidden');
+                    errorText.textContent = data.message;
+                }
+            } catch (error) {
+                errorDiv.classList.remove('hidden');
+                errorText.textContent = 'Connection error. Please try again.';
+            }
+        });
+    </script>
+</body>
+</html>

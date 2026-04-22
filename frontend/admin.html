@@ -1,0 +1,488 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Wayfinder Admin Dashboard</title>
+    <style>
+      body
+        > main
+        > div
+        > div.bg-surface-container-lowest.border.border-outline-variant.rounded-xl.shadow-sm.overflow-hidden.flex.flex-col
+        > div.flex.flex-col.sm\:flex-row.justify-between.items-start.sm\:items-center.gap-4.bg-surface-container-lowest
+        > div.flex.items-center.gap-3.w-full.sm\:w-auto {
+        padding: 15px;
+      }
+
+      body > main > header {
+        padding: 15px;
+      }
+    </style>
+    <script>
+      // Immediate auth check
+      fetch("../backend/check_auth.php")
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.logged_in) {
+            window.location.href = "login.html";
+          }
+        })
+        .catch(() => (window.location.href = "login.html"));
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "#191c1e",
+              "outline-variant": "#c4c6cd",
+              "on-tertiary-fixed": "#301400",
+              "surface-dim": "#d8dadc",
+              "tertiary-container": "#612f00",
+              surface: "#f7f9fb",
+              "surface-bright": "#f7f9fb",
+              primary: "#162839",
+              "primary-fixed": "#d1e4fb",
+              error: "#ba1a1a",
+              "tertiary-fixed": "#ffdcc5",
+              "on-secondary-container": "#694000",
+              "surface-variant": "#e0e3e5",
+              "surface-container-highest": "#e0e3e5",
+              "on-surface-variant": "#43474c",
+              "inverse-primary": "#b5c8df",
+              "on-tertiary-container": "#f78b30",
+              "on-primary-container": "#96a9be",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#091d2e",
+              "primary-container": "#2c3e50",
+              "inverse-surface": "#2d3133",
+              "secondary-fixed": "#ffddb9",
+              background: "#f7f9fb",
+              "secondary-container": "#fea520",
+              "on-error": "#ffffff",
+              outline: "#74777d",
+              "on-secondary-fixed": "#2b1700",
+              "tertiary-fixed-dim": "#ffb783",
+              "secondary-fixed-dim": "#ffb961",
+              "on-error-container": "#93000a",
+              "surface-tint": "#4e6073",
+              "primary-fixed-dim": "#b5c8df",
+              "on-tertiary": "#ffffff",
+              "surface-container-high": "#e6e8ea",
+              tertiary: "#411d00",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f2f4f6",
+              secondary: "#865300",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-secondary-fixed-variant": "#663e00",
+              "on-primary-fixed-variant": "#36485b",
+              "surface-container": "#eceef0",
+              "inverse-on-surface": "#eff1f3",
+              "on-background": "#191c1e",
+              "error-container": "#ffdad6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "margin-mobile": "16px",
+              "stack-lg": "32px",
+              "stack-sm": "8px",
+              "margin-desktop": "32px",
+              unit: "8px",
+              "stack-md": "16px",
+              gutter: "24px",
+              "container-max": "1280px",
+            },
+            fontFamily: {
+              h3: ["Inter"],
+              h2: ["Inter"],
+              "body-sm": ["Inter"],
+              "label-md": ["Inter"],
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-sm": ["Inter"],
+              h1: ["Inter"],
+            },
+            fontSize: {
+              h3: [
+                "24px",
+                { lineHeight: "1.4", letterSpacing: "0", fontWeight: "600" },
+              ],
+              h2: [
+                "32px",
+                {
+                  lineHeight: "1.3",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+              "label-md": [
+                "14px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-sm": ["12px", { lineHeight: "1", fontWeight: "500" }],
+              h1: [
+                "40px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background text-on-background font-body-md h-screen flex overflow-hidden"
+  >
+    <!-- SideNavBar -->
+    <aside
+      class="hidden md:flex flex-col bg-surface-container-lowest text-on-surface font-label-md h-screen w-64 border-r border-outline-variant fixed left-0 top-0 bottom-0 p-4 z-50"
+    >
+      <a
+        class="text-xl font-bold text-on-surface mb-6 font-h3 flex items-center gap-2 px-2"
+        href="index.html"
+      >
+        <span
+          class="material-symbols-outlined"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >explore</span
+        >
+        Wayfinder Admin
+      </a>
+      <!-- <div class="px-2 mb-6 text-on-surface-variant font-label-sm">Lost &amp; Found Management</div> -->
+      <div
+        class="px-2 mb-6 text-gray-500 text-xs uppercase tracking-wider font-semibold"
+      >
+        Lost & Found Management
+      </div>
+      <a
+        href="report.html"
+        class="bg-primary text-on-primary font-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 mb-8 hover:bg-primary/90 transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]">add</span>
+        New Report
+      </a>
+      <nav class="flex-1 space-y-2">
+        <a
+          class="flex items-center gap-3 px-4 py-3 text-on-surface bg-surface-container rounded-lg font-semibold opacity-90 transition-all duration-200"
+          href="admin.html"
+        >
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+          href="manage_items.html"
+        >
+          <span class="material-symbols-outlined">inventory_2</span>
+          Manage Items
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+          href="users.html"
+        >
+          <span class="material-symbols-outlined">group</span>
+          Users
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+          href="settings.html"
+        >
+          <span class="material-symbols-outlined">settings</span>
+          Settings
+        </a>
+      </nav>
+      <div class="mt-auto space-y-2 pt-4 border-t border-outline-variant">
+        <a
+          class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+          href="index.html"
+        >
+          <span class="material-symbols-outlined">logout</span>
+          Sign Out
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main
+      class="flex-1 flex flex-col ml-0 md:ml-64 w-full relative h-screen overflow-y-auto bg-background"
+    >
+      <!-- TopNavBar -->
+      <header
+        class="bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-body-sm w-full h-16 border-b border-outline-variant sticky top-0 right-0 z-40 flex items-center justify-between px-6"
+      >
+        <div class="flex items-center gap-4">
+          <button
+            class="md:hidden text-on-surface-variant hover:text-on-surface"
+          >
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div
+            class="hidden md:flex items-center bg-surface-container px-3 py-2 rounded-lg w-64 border border-outline-variant focus-within:border-primary transition-colors"
+          >
+            <span class="material-symbols-outlined text-on-surface-variant mr-2"
+              >search</span
+            >
+            <input
+              class="bg-transparent border-none focus:ring-0 p-0 text-on-surface font-body-sm w-full placeholder-on-surface-variant/50"
+              placeholder="Search reports..."
+              type="text"
+            />
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <img
+            alt="Admin Avatar"
+            class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer"
+            data-alt="professional headshot of a smiling man with short hair wearing a navy blazer against a light grey background"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgMO_q7k2h1v3rvh1R7libvl8sOxpRIgILN1ihIEoPYgf-OqUkWtiujePWJ_AQ_c3X319fq19aEKFrIWHUHXbUqCcelSOm9kF86F6E7XIoau9aGfhM6WPZqO40Xoa2_PqZ5bTPDs0IQNttDP-Zq_q7qu9ZHRulAbQgCs1no_Ve3gffrpLcRkHYT0OW86evxyf4zhhARP6W4EL80kk3XBeNZm_cPY52dDG28UWot72ZWP3_mQvqn21rLMRDjJfYNY1xuS5NKq6RiaY"
+          />
+        </div>
+      </header>
+      <!-- Dashboard Content -->
+      <div class="p-6 md:p-8 max-w-container-max mx-auto w-full space-y-8">
+        <!-- Page Header -->
+        <div
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+        >
+          <div>
+            <h1 class="font-h2 text-h2 text-on-surface">Dashboard Overview</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Welcome back, Admin. Here's what's happening today.
+            </p>
+          </div>
+          <button
+            id="exportBtn"
+            class="flex items-center gap-2 border border-outline text-on-surface font-label-md py-2.5 px-4 rounded-lg hover:bg-surface-container transition-colors"
+          >
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export Report
+          </button>
+        </div>
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Stat Card 1 -->
+          <div
+            class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <span
+                class="font-label-md text-on-surface-variant uppercase tracking-wider text-xs"
+                >Total Active Reports</span
+              >
+              <div
+                class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container"
+              >
+                <span class="material-symbols-outlined">inventory</span>
+              </div>
+            </div>
+            <div id="activeCount" class="font-h1 text-h1 text-on-surface mb-2">
+              0
+            </div>
+            <div
+              class="flex items-center gap-1 font-label-sm text-surface-tint"
+            >
+              <span class="material-symbols-outlined text-[16px]"
+                >trending_up</span
+              >
+              <span>+12% from last week</span>
+            </div>
+          </div>
+          <!-- Stat Card 2 (Highlighted) -->
+          <div
+            class="bg-secondary-fixed p-6 rounded-xl border border-secondary-fixed-dim shadow-sm flex flex-col"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <span
+                class="font-label-md text-on-secondary-fixed-variant uppercase tracking-wider text-xs"
+                >Pending Approvals</span
+              >
+              <div
+                class="w-10 h-10 rounded-full bg-secondary-fixed-dim/20 flex items-center justify-center text-on-secondary-fixed"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >error</span
+                >
+              </div>
+            </div>
+            <div
+              id="pendingCount"
+              class="font-h1 text-h1 text-on-secondary-fixed mb-2"
+            >
+              0
+            </div>
+            <div
+              class="flex items-center gap-1 font-label-sm text-on-secondary-fixed-variant"
+            >
+              <span>Requires immediate attention</span>
+            </div>
+          </div>
+          <!-- Stat Card 3 -->
+          <div
+            class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <span
+                class="font-label-md text-on-surface-variant uppercase tracking-wider text-xs"
+                >Resolved This Week</span
+              >
+              <div
+                class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined">check_circle</span>
+              </div>
+            </div>
+            <div
+              id="resolvedCount"
+              class="font-h1 text-h1 text-on-surface mb-2"
+            >
+              0
+            </div>
+            <div
+              class="flex items-center gap-1 font-label-sm text-surface-tint"
+            >
+              <span class="material-symbols-outlined text-[16px]"
+                >trending_up</span
+              >
+              <span>+5% resolution rate</span>
+            </div>
+          </div>
+        </div>
+        <!-- Management Section -->
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col"
+        >
+          <!-- Section Header -->
+          <div
+            class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-lowest"
+          >
+            <div class="flex items-center gap-4">
+              <h2 class="font-h3 text-h3 text-on-surface" style="padding: 15px">
+                Manage Reports
+              </h2>
+              <div class="flex bg-surface-container rounded-lg p-1 text-sm">
+                <button
+                  id="pendingTab"
+                  class="bg-surface-container-lowest text-on-surface font-semibold px-4 py-1.5 rounded shadow-sm"
+                >
+                  Pending
+                </button>
+                <button
+                  id="activeTab"
+                  class="text-on-surface-variant px-4 py-1.5 rounded hover:bg-surface-container-highest transition-colors"
+                >
+                  Active
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div
+                class="flex items-center bg-surface-container px-3 py-2 rounded-lg border border-outline-variant focus-within:border-primary transition-colors flex-1 sm:w-64"
+              >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant mr-2 text-[18px]"
+                  >search</span
+                >
+                <input
+                  id="adminSearchInput"
+                  class="bg-transparent border-none focus:ring-0 p-0 text-on-surface font-body-sm w-full placeholder-on-surface-variant/50 text-sm"
+                  placeholder="Filter ID, Name..."
+                  type="text"
+                />
+              </div>
+              <button
+                class="p-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >filter_list</span
+                >
+              </button>
+            </div>
+          </div>
+          <!-- Table Content -->
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-left border-collapse min-w-[800px]">
+              <thead>
+                <tr
+                  class="bg-surface-container text-on-surface-variant font-label-sm uppercase tracking-wider text-xs border-b border-outline-variant"
+                >
+                  <th class="p-4 font-semibold">Item ID</th>
+                  <th class="p-4 font-semibold">Item Details</th>
+                  <th class="p-4 font-semibold">Reported By</th>
+                  <th class="p-4 font-semibold">Date</th>
+                  <th class="p-4 font-semibold">Status</th>
+                  <th class="p-4 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <!-- Added ID adminTableBody -->
+              <tbody
+                id="adminTableBody"
+                class="font-body-sm text-on-surface divide-y divide-outline-variant/50"
+              >
+                <!-- Dynamic content will go here -->
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination Footer -->
+          <div
+            class="p-4 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between text-sm text-on-surface-variant"
+          >
+            <span id="showingCount">Showing 0 entries</span>
+            <div class="flex items-center gap-1">
+              <button
+                class="p-1 rounded hover:bg-surface-container transition-colors disabled:opacity-50"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >chevron_left</span
+                >
+              </button>
+              <button
+                class="w-8 h-8 rounded bg-primary-container text-on-primary-container font-medium flex items-center justify-center"
+              >
+                1
+              </button>
+              <button
+                class="p-1 rounded hover:bg-surface-container transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >chevron_right</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="h-8"></div>
+        <!-- Bottom Spacing -->
+      </div>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>

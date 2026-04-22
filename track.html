@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Track Ticket - Wayfinder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#162839",
+                        "secondary-container": "#fea520",
+                        "on-secondary-container": "#694000",
+                        "background": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c4c6cd",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#43474c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-bold text-slate-800 dark:text-white tracking-tighter" href="index.html">Wayfinder</a>
+<nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+<a class="text-slate-500 hover:text-slate-800 transition-colors" href="index.html">Home</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors" href="report.html">Report Item</a>
+<a class="text-slate-900 font-bold border-b-2 border-slate-800 pb-1" href="track.html">Track Ticket</a>
+</nav>
+</div>
+<a href="admin.html" class="text-slate-800 hover:bg-slate-50 transition-all px-4 py-2 rounded-lg">Admin Login</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center py-12 px-4">
+<div class="max-w-xl w-full bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-8 md:p-10">
+<div class="text-center mb-8">
+<h1 class="text-3xl font-bold text-on-surface mb-2">Track Your Report</h1>
+<p class="text-on-surface-variant">Enter your unique ticket number to see the current status of your report.</p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">confirmation_number</span>
+<input id="ticketInput" class="w-full rounded-lg border-outline-variant bg-surface-container-low pl-12 pr-4 py-4 text-lg font-mono tracking-widest uppercase focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="WF-2026-XXXX" type="text"/>
+</div>
+<button id="trackBtn" class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-4 rounded-lg transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">search</span>
+                        Track Ticket
+                    </button>
+</div>
+<!-- Result Area -->
+<div id="trackResult" class="hidden mt-8 p-6 rounded-xl border border-outline-variant bg-white">
+<!-- Content injected by JS -->
+</div>
+<div id="trackError" class="hidden mt-8 p-4 rounded-lg bg-red-100 text-red-700 font-bold text-center">
+<!-- Error message injected by JS -->
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 border-t border-slate-200 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-6 py-8 max-w-7xl mx-auto w-full gap-4 text-xs text-slate-500">
+<span class="text-lg font-semibold text-slate-700">Wayfinder</span>
+<div class="flex gap-6">
+<a href="#" class="hover:underline">Privacy Policy</a>
+<a href="#" class="hover:underline">Terms of Service</a>
+</div>
+<div>© 2024 Wayfinder Lost &amp; Found.</div>
+</div>
+</footer>
+
+<script>
+        const trackBtn = document.getElementById('trackBtn');
+        const ticketInput = document.getElementById('ticketInput');
+        const trackResult = document.getElementById('trackResult');
+        const trackError = document.getElementById('trackError');
+
+        trackBtn.addEventListener('click', async () => {
+            const ticket = ticketInput.value.trim().toUpperCase();
+            if (!ticket) return;
+
+            trackBtn.disabled = true;
+            trackBtn.textContent = 'Searching...';
+            trackResult.classList.add('hidden');
+            trackError.classList.add('hidden');
+
+            try {
+                const response = await fetch(`backend/track_report.php?ticket=${ticket}`);
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const item = data.data;
+                    const statusColors = {
+                        'Pending': 'bg-yellow-100 text-yellow-800',
+                        'Active': 'bg-green-100 text-green-800',
+                        'Resolved': 'bg-blue-100 text-blue-800',
+                        'Rejected': 'bg-red-100 text-red-800'
+                    };
+                    const colorClass = statusColors[item.status] || 'bg-gray-100 text-gray-800';
+
+                    trackResult.innerHTML = `
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold">${item.item_name}</h2>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${colorClass}">${item.status}</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="text-on-surface-variant">Ticket Number:</span>
+                                <span class="font-mono font-bold">${item.ticket_number}</span>
+                            </div>
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="text-on-surface-variant">Report Type:</span>
+                                <span>${item.report_type}</span>
+                            </div>
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="text-on-surface-variant">Reporter:</span>
+                                <span>${item.reporter_name}</span>
+                            </div>
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="text-on-surface-variant">Date Reported:</span>
+                                <span>${new Date(item.created_at).toLocaleDateString()}</span>
+                            </div>
+                            ${item.image_path ? `
+                            <div class="mt-4">
+                                <span class="text-on-surface-variant block mb-2">Evidence Image:</span>
+                                <img src="../${item.image_path}" class="w-full h-auto rounded-lg border border-outline-variant shadow-sm" alt="Evidence">
+                            </div>` : ''}
+                            <div class="mt-4">
+                                <span class="text-on-surface-variant block mb-1">Description:</span>
+                                <p class="text-on-surface bg-surface-container-low p-3 rounded-lg italic">"${item.description}"</p>
+                            </div>
+                        </div>
+                    `;
+                    trackResult.classList.remove('hidden');
+                } else {
+                    trackError.textContent = data.message;
+                    trackError.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                trackError.textContent = 'Failed to fetch ticket status.';
+                trackError.classList.remove('hidden');
+            } finally {
+                trackBtn.disabled = false;
+                trackBtn.innerHTML = `<span class="material-symbols-outlined">search</span> Track Ticket`;
+            }
+        });
+    </script>
+</body></html>

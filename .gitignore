@@ -1,0 +1,11 @@
+# Local PHP stuff
+vendor/
+.php-version
+
+# OS stuff
+.DS_Store
+Thumbs.db
+
+# XAMPP / Local stuff
+uploads/*
+!uploads/.gitkeep

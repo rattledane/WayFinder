@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wayfinder - Manage Items</title>
+<script>
+    // Immediate auth check
+    fetch('backend/check_auth.php')
+        .then(res => res.json())
+        .then(data => {
+            if (!data.logged_in) {
+                window.location.href = 'login.html';
+            }
+        })
+        .catch(() => window.location.href = 'login.html');
+</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#162839",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c4c6cd",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-['Inter'] h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col bg-surface-container-lowest text-on-surface h-screen w-64 border-r border-outline-variant fixed left-0 top-0 bottom-0 p-4 z-50">
+    <a class="text-xl font-bold text-on-surface mb-6 flex items-center gap-2 px-2" href="index.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+        Wayfinder Admin
+    </a>
+    <div class="px-2 mb-6 text-gray-500 text-xs uppercase tracking-wider font-semibold">Lost & Found Management</div>
+    <a href="report.html" class="bg-primary text-on-primary py-3 px-4 rounded-lg flex items-center justify-center gap-2 mb-8 hover:bg-primary/90 transition-colors">
+        <span class="material-symbols-outlined text-[20px]">add</span>
+        New Report
+    </a>
+    <nav class="flex-1 space-y-2">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container transition-colors rounded-lg" href="admin.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface bg-surface-container rounded-lg font-semibold" href="manage_items.html">
+            <span class="material-symbols-outlined">inventory_2</span>
+            Manage Items
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container transition-colors rounded-lg" href="users.html">
+            <span class="material-symbols-outlined">group</span>
+            Users
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container transition-colors rounded-lg" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            Settings
+        </a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-outline-variant">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container transition-colors rounded-lg" href="backend/logout.php">
+            <span class="material-symbols-outlined">logout</span>
+            Sign Out
+        </a>
+    </div>
+</aside>
+
+<main class="flex-1 ml-0 md:ml-64 w-full h-screen overflow-y-auto bg-background p-8">
+    <header class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-on-surface">Manage Items</h1>
+            <p class="text-gray-500 mt-1">View and manage all items in the inventory</p>
+        </div>
+        <button id="addItemBtn" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:shadow-lg transition-all">
+            <span class="material-symbols-outlined">add_circle</span>
+            Add New Item
+        </button>
+    </header>
+
+    <div class="bg-white rounded-2xl border border-outline-variant shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-outline-variant flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex items-center bg-surface-container px-4 py-2.5 rounded-xl border border-outline-variant w-full max-w-md focus-within:border-primary transition-all">
+                <span class="material-symbols-outlined text-gray-400 mr-2">search</span>
+                <input type="text" id="itemSearch" class="bg-transparent border-none focus:ring-0 p-0 w-full text-sm" placeholder="Search by ID, name, or description...">
+            </div>
+            <div class="flex gap-2">
+                <select id="statusFilter" class="px-4 py-2.5 rounded-xl border border-outline-variant bg-white text-sm font-medium focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
+                    <option value="all">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Active">Active</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500">Ticket #</th>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500">Item Details</th>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500">Type</th>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500">Date Reported</th>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500">Status</th>
+                        <th class="p-4 font-semibold text-xs uppercase tracking-wider text-gray-500 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="itemsTableBody" class="divide-y divide-gray-100">
+                    <!-- Dynamic content -->
+                    <tr><td colspan="6" class="p-12 text-center text-gray-400 italic">Loading inventory...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<!-- Add Item Modal -->
+<div id="addItemModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] backdrop-blur-sm">
+    <div class="bg-white rounded-2xl w-full max-w-2xl p-8 shadow-2xl scale-95 transition-all overflow-y-auto max-h-[90vh]">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-on-surface">Add New Item</h2>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="addItemForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Reporter Name</label>
+                <input type="text" name="reporter_name" required class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Report Type</label>
+                <select name="report_type" required class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Item Name</label>
+                <input type="text" name="item_name" required class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Description</label>
+                <textarea name="description" required rows="3" class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Status</label>
+                <select name="status" class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <option value="Pending">Pending</option>
+                    <option value="Active">Active</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Evidence (Image)</label>
+                <input type="file" name="item_image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90">
+            </div>
+            <div class="md:col-span-2">
+                <button type="submit" class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold hover:shadow-lg transition-all mt-4">
+                    Submit Item to Inventory
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="manage_items.js"></script>
+</body></html>

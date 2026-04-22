@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report an Item - Wayfinder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#f78b30",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed": "#ffddb9",
+                        "surface-dim": "#d8dadc",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#d1e4fb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-fixed-variant": "#36485b",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface-tint": "#4e6073",
+                        "on-secondary-fixed-variant": "#663e00",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "inverse-primary": "#b5c8df",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-container": "#fea520",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "tertiary-container": "#612f00",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "primary-container": "#2c3e50",
+                        "on-secondary-container": "#694000",
+                        "outline": "#74777d",
+                        "primary": "#162839",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#091d2e",
+                        "secondary-fixed-dim": "#ffb961",
+                        "inverse-on-surface": "#eff1f3",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#301400",
+                        "tertiary-fixed": "#ffdcc5",
+                        "secondary": "#865300",
+                        "on-primary-container": "#96a9be",
+                        "primary-fixed-dim": "#b5c8df",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#411d00",
+                        "on-surface-variant": "#43474c",
+                        "outline-variant": "#c4c6cd",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "h3": ["24px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                        "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white dark:bg-slate-900 docked full-width top-0 shadow-sm dark:shadow-none z-50">
+<div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-bold text-slate-800 dark:text-white tracking-tighter" href="#">Wayfinder</a>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors font-['Inter'] text-sm font-medium tracking-tight" href="#">Home</a>
+<a aria-current="page" class="text-slate-900 dark:text-white font-bold border-b-2 border-slate-800 dark:border-slate-200 pb-1 font-['Inter'] text-sm font-medium tracking-tight" href="#">Report Item</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors font-['Inter'] text-sm font-medium tracking-tight" href="#">Track Ticket</a>
+</div>
+</div>
+<a class="text-slate-800 dark:text-slate-100 font-['Inter'] text-sm font-medium tracking-tight hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-lg" href="#">Admin Login</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl w-full bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-8 md:p-10">
+<div class="text-center mb-stack-lg">
+<h1 class="font-h2 text-h2 text-on-background mb-stack-sm">Report an Item</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Provide details about the item you found or lost to help us match it.</p>
+</div>
+<form action="#" class="space-y-stack-md" method="POST">
+<!-- Report Type (Radio Buttons) -->
+<div class="flex flex-col sm:flex-row gap-4 mb-stack-md">
+<label class="flex-1 relative cursor-pointer">
+<input checked="" class="peer sr-only" name="report_type" type="radio" value="lost"/>
+<div class="p-4 rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">I Lost an Item</span>
+</div>
+</label>
+<label class="flex-1 relative cursor-pointer">
+<input class="peer sr-only" name="report_type" type="radio" value="found"/>
+<div class="p-4 rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">I Found an Item</span>
+</div>
+</label>
+</div>
+<!-- Personal Details Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="fullName">Full Name</label>
+<input class="w-full rounded-DEFAULT border-outline-variant bg-surface px-4 py-3 font-body-md text-body-md text-on-background focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="fullName" name="fullName" placeholder="Jane Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="userRole">Class/Position</label>
+<div class="relative">
+<select class="w-full rounded-DEFAULT border-outline-variant bg-surface px-4 py-3 font-body-md text-body-md text-on-background appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="userRole" name="userRole">
+<option disabled="" selected="" value="">Select your role</option>
+<option value="student">Student</option>
+<option value="faculty">Faculty</option>
+<option value="staff">Staff</option>
+<option value="visitor">Visitor</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Item Details -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="itemName">Item Name</label>
+<input class="w-full rounded-DEFAULT border-outline-variant bg-surface px-4 py-3 font-body-md text-body-md text-on-background focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="itemName" name="itemName" placeholder="e.g., Blue Hydroflask, Keys with lanyard" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="itemDescription">Description</label>
+<textarea class="w-full rounded-DEFAULT border-outline-variant bg-surface px-4 py-3 font-body-md text-body-md text-on-background focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none" id="itemDescription" name="itemDescription" placeholder="Provide distinct details, colors, brands, or unique marks..." rows="3"></textarea>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="itemLocation">Location (Where it was lost/found)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="location_on">location_on</span>
+<input class="w-full rounded-DEFAULT border-outline-variant bg-surface pl-10 pr-4 py-3 font-body-md text-body-md text-on-background focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="itemLocation" name="itemLocation" placeholder="e.g., Library 2nd Floor, Main Quad" type="text"/>
+</div>
+</div>
+<!-- Photo Upload -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Photo (Optional but helpful)</label>
+<div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-outline-variant border-dashed rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="space-y-1 text-center">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-primary transition-colors" data-icon="cloud_upload">cloud_upload</span>
+<div class="flex font-body-sm text-body-sm text-on-surface-variant justify-center">
+<span class="relative cursor-pointer rounded-md font-medium text-primary hover:underline focus-within:outline-none">
+<span>Upload a file</span>
+<input class="sr-only" id="file-upload" name="file-upload" type="file"/>
+</span>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="font-label-sm text-label-sm text-outline-variant">PNG, JPG, GIF up to 5MB</p>
+</div>
+</div>
+</div>
+<!-- Security Mockup -->
+<div class="bg-surface-container rounded-DEFAULT p-4 flex items-center justify-between border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary cursor-pointer" id="verifyHuman" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-background cursor-pointer" for="verifyHuman">Verify you are human</label>
+</div>
+<div class="flex flex-col items-end opacity-50">
+<span class="material-symbols-outlined text-xl" data-icon="shield">shield</span>
+<span class="font-label-sm text-[10px]">Protected by Wayfinder</span>
+</div>
+</div>
+<!-- Submit Area -->
+<div class="pt-stack-sm">
+<button class="w-full bg-primary hover:bg-on-primary-fixed text-on-primary font-label-md text-label-md py-4 rounded-DEFAULT transition-colors flex items-center justify-center gap-2" type="submit">
+                        Submit Report
+                        <span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+<p class="text-center font-label-sm text-label-sm text-outline mt-3">All reports are subject to admin review before being published.</p>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 full-width border-t border-t border-slate-200 dark:border-slate-800 flat no shadows mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-6 py-8 max-w-7xl mx-auto w-full gap-4">
+<span class="text-lg font-semibold text-slate-700 dark:text-slate-300 font-['Inter']">Wayfinder</span>
+<div class="flex flex-wrap justify-center gap-4 md:gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200 font-['Inter'] text-xs font-normal" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200 font-['Inter'] text-xs font-normal" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200 font-['Inter'] text-xs font-normal" href="#">Help Center</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200 font-['Inter'] text-xs font-normal" href="#">Contact Support</a>
+</div>
+<span class="font-['Inter'] text-xs font-normal text-slate-600 dark:text-slate-400">© 2024 Wayfinder Lost &amp; Found. All rights reserved.</span>
+</div>
+</footer>
+</body></html>

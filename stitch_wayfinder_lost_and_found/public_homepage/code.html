@@ -1,0 +1,498 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Wayfinder - Lost &amp; Found</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#f78b30",
+              "surface-container-high": "#e6e8ea",
+              "secondary-fixed": "#ffddb9",
+              "surface-dim": "#d8dadc",
+              "surface-variant": "#e0e3e5",
+              "primary-fixed": "#d1e4fb",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-primary-fixed-variant": "#36485b",
+              "on-secondary-fixed": "#2b1700",
+              "surface-tint": "#4e6073",
+              "on-secondary-fixed-variant": "#663e00",
+              "on-background": "#191c1e",
+              "tertiary-fixed-dim": "#ffb783",
+              "inverse-primary": "#b5c8df",
+              "surface-container-low": "#f2f4f6",
+              "secondary-container": "#fea520",
+              "on-error": "#ffffff",
+              surface: "#f7f9fb",
+              "tertiary-container": "#612f00",
+              background: "#f7f9fb",
+              "surface-container": "#eceef0",
+              "inverse-surface": "#2d3133",
+              "primary-container": "#2c3e50",
+              "on-secondary-container": "#694000",
+              outline: "#74777d",
+              primary: "#162839",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#091d2e",
+              "secondary-fixed-dim": "#ffb961",
+              "inverse-on-surface": "#eff1f3",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#301400",
+              "tertiary-fixed": "#ffdcc5",
+              secondary: "#865300",
+              "on-primary-container": "#96a9be",
+              "primary-fixed-dim": "#b5c8df",
+              "on-primary": "#ffffff",
+              error: "#ba1a1a",
+              tertiary: "#411d00",
+              "on-surface-variant": "#43474c",
+              "outline-variant": "#c4c6cd",
+              "surface-bright": "#f7f9fb",
+              "on-surface": "#191c1e",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "stack-lg": "32px",
+              "stack-md": "16px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px",
+              "stack-sm": "8px",
+              gutter: "24px",
+              "container-max": "1280px",
+              unit: "8px",
+            },
+            fontFamily: {
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-md": ["Inter"],
+              h1: ["Inter"],
+              "label-sm": ["Inter"],
+              h3: ["Inter"],
+              h2: ["Inter"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-md": [
+                "14px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" },
+              ],
+              h1: [
+                "40px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-sm": ["12px", { lineHeight: "1", fontWeight: "500" }],
+              h3: [
+                "24px",
+                { lineHeight: "1.4", letterSpacing: "0", fontWeight: "600" },
+              ],
+              h2: [
+                "32px",
+                {
+                  lineHeight: "1.3",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-background min-h-screen flex flex-col font-sans">
+    <!-- TopNavBar (Shared Component) -->
+    <header
+      class="bg-white dark:bg-slate-900 full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none font-['Inter'] text-sm font-medium tracking-tight"
+    >
+      <div
+        class="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto w-full"
+      >
+        <div
+          class="text-2xl font-bold text-slate-800 dark:text-white tracking-tighter"
+        >
+          Wayfinder
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a
+            class="text-slate-900 dark:text-white font-bold border-b-2 border-slate-800 dark:border-slate-200 pb-1 active:scale-95 transition-transform hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200"
+            href="#"
+            >Home</a
+          >
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors active:scale-95 transition-transform hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200"
+            href="#"
+            >Report Item</a
+          >
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors active:scale-95 transition-transform hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200"
+            href="#"
+            >Track Ticket</a
+          >
+        </nav>
+        <div>
+          <button
+            class="text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-md active:scale-95 transition-transform"
+          >
+            Admin Login
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-grow">
+      <!-- Hero Section -->
+      <section class="bg-surface-container-low py-stack-lg md:py-16">
+        <div
+          class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center"
+        >
+          <h1 class="font-h1 text-h1 text-on-surface mb-stack-md">
+            Lost Something? Found Something?
+          </h1>
+          <p
+            class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-stack-lg"
+          >
+            Welcome to the campus directory for misplaced items. Let's help get
+            your belongings back to where they belong.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-stack-md">
+            <button
+              class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-8 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-opacity-90 transition-opacity min-h-[44px]"
+            >
+              <span
+                class="material-symbols-outlined"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >search</span
+              >
+              Report Lost Item
+            </button>
+            <button
+              class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-opacity-90 transition-opacity min-h-[44px]"
+            >
+              <span
+                class="material-symbols-outlined"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >add_circle</span
+              >
+              Report Found Item
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Main Content -->
+      <section
+        class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg"
+      >
+        <!-- Filters & Search -->
+        <div
+          class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-stack-md mb-stack-lg"
+        >
+          <!-- Tabs -->
+          <div class="flex bg-surface-container rounded-lg p-1">
+            <button
+              class="bg-surface-container-lowest text-on-surface font-label-md text-label-md px-6 py-2 rounded shadow-sm"
+            >
+              Lost Items
+            </button>
+            <button
+              class="text-on-surface-variant font-label-md text-label-md px-6 py-2 rounded hover:bg-surface-container-highest transition-colors"
+            >
+              Found Items
+            </button>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row w-full lg:w-auto gap-stack-md items-center"
+          >
+            <!-- Category Chips -->
+            <div
+              class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 hide-scrollbar"
+            >
+              <span
+                class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap cursor-pointer"
+                >All Categories</span
+              >
+              <span
+                class="bg-surface-container text-on-surface border border-outline-variant px-4 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors cursor-pointer"
+                >Electronics</span
+              >
+              <span
+                class="bg-surface-container text-on-surface border border-outline-variant px-4 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors cursor-pointer"
+                >Stationery</span
+              >
+              <span
+                class="bg-surface-container text-on-surface border border-outline-variant px-4 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors cursor-pointer"
+                >Clothing</span
+              >
+            </div>
+            <!-- Search -->
+            <div class="relative w-full sm:w-64 flex-shrink-0">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+                >search</span
+              >
+              <input
+                class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-full pl-10 pr-4 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                placeholder="Search items..."
+                type="text"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- Item Grid -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter"
+        >
+          <!-- Card 1 -->
+          <article
+            class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:-translate-y-1 transition-transform duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col group cursor-pointer relative"
+          >
+            <div class="absolute top-3 right-3 z-10">
+              <span
+                class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm px-2 py-1 rounded shadow-sm flex items-center gap-1 border border-outline-variant"
+              >
+                <span class="w-2 h-2 rounded-full bg-error"></span> Not Resolved
+              </span>
+            </div>
+            <div
+              class="h-48 bg-surface-container w-full relative overflow-hidden"
+            >
+              <img
+                alt="Image of a lost item"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="close up of a silver metal water bottle resting on a wooden bench outdoors with soft natural lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo2hKfboozYPLjQbconLLsI1gYaGB1EYqdFwP-iXZmiEaM-hcpvHcIlnOOs9lOuxOguDswdXpqtG5ytpXgy0YQPbJIpuadXPg8PjIKI7SLid_X0JQQwE1G2ubMIpeWx7imoW8nviqkyprcFpz9DQafyKhWR1oVKVZGoebSNjcCYeenzaxKt3dzGXSPrIsQEP-fqjx3Fb0ZaCWD33zSSNa3bnDRMsRHUaFetLvNBRjPDk23vIJ9vyHX8PBShkFTK_G8aClmvJ9gArI"
+              />
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col">
+              <h3 class="font-h3 text-h3 text-on-surface mb-2 line-clamp-1">
+                Silver Hydro Flask
+              </h3>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-1"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >location_on</span
+                >
+                <span class="line-clamp-1">Main Library, 2nd Floor</span>
+              </div>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-auto"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >calendar_today</span
+                >
+                <span>Oct 24, 2023</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article
+            class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:-translate-y-1 transition-transform duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col group cursor-pointer relative"
+          >
+            <div class="absolute top-3 right-3 z-10">
+              <span
+                class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm px-2 py-1 rounded shadow-sm flex items-center gap-1 border border-outline-variant"
+              >
+                <span class="w-2 h-2 rounded-full bg-error"></span> Not Resolved
+              </span>
+            </div>
+            <div
+              class="h-48 bg-surface-container w-full relative overflow-hidden"
+            >
+              <img
+                alt="Image of a lost item"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="a pair of modern wireless over-ear headphones in matte black resting on a white surface"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY5ODVON4iJ5eRdonB2YDgn_td8dmAq3UUHY-rx6dsS4Ng_wek56gm19kLZFLUws5_0wiDEqds4Tzi3NZfSC-bi8aMUPK8Eb6jxVL7HNBteXWRyF-vyRqPT1rYPJh32cJRbX5karSKOo4j4iMvorEHaSEpv-aPHKOX8WOXtmheSC74ghLGhktwXYvN6BBPA0bsMZ-Mn8izZ_4CdnUJk7a8B6jN_XArUtJC3OfTxQtIJDx9fTqgJ_3lpFxMq3J0yr70pnXR1Y_hcT8"
+              />
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col">
+              <h3 class="font-h3 text-h3 text-on-surface mb-2 line-clamp-1">
+                Black Sony Headphones
+              </h3>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-1"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >location_on</span
+                >
+                <span class="line-clamp-1">Student Union Cafe</span>
+              </div>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-auto"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >calendar_today</span
+                >
+                <span>Oct 23, 2023</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article
+            class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:-translate-y-1 transition-transform duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col group cursor-pointer relative"
+          >
+            <div class="absolute top-3 right-3 z-10">
+              <span
+                class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm px-2 py-1 rounded shadow-sm flex items-center gap-1 border border-outline-variant"
+              >
+                <span class="w-2 h-2 rounded-full bg-error"></span> Not Resolved
+              </span>
+            </div>
+            <div
+              class="h-48 bg-surface-container w-full relative overflow-hidden"
+            >
+              <div
+                class="w-full h-full bg-surface-container-high flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-outline text-4xl"
+                  >menu_book</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col">
+              <h3 class="font-h3 text-h3 text-on-surface mb-2 line-clamp-1">
+                Physics 101 Textbook
+              </h3>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-1"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >location_on</span
+                >
+                <span class="line-clamp-1">Science Hall, Room 304</span>
+              </div>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-auto"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >calendar_today</span
+                >
+                <span>Oct 22, 2023</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 4 -->
+          <article
+            class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:-translate-y-1 transition-transform duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col group cursor-pointer relative"
+          >
+            <div class="absolute top-3 right-3 z-10">
+              <span
+                class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm px-2 py-1 rounded shadow-sm flex items-center gap-1 border border-outline-variant"
+              >
+                <span class="w-2 h-2 rounded-full bg-error"></span> Not Resolved
+              </span>
+            </div>
+            <div
+              class="h-48 bg-surface-container w-full relative overflow-hidden"
+            >
+              <img
+                alt="Image of a lost item"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="a dark blue knitted scarf draped over the back of a wooden chair indoors"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcTVa1_9nxj6HmZsMuKEufCIjRS-XrmdIITJAA4iUmHOEfIdZk6MMzeS58Rh_neh4ZnozVJtpJ3ZrsAgpQj_6-ljmpGHgp27AG-4EgCyS8oW1eU6nMN-rKBkoFgD6dAvhMWB64NB2fqwhAAH7af-BDb9AyN__ZFb6oQUN8v1-SChH-p5ErehYaaAOYOFZelcakTSVhtK9UFJOyR5zKqu2x956gww5EStjVNuvl5hKqFrPZGdY7UDtmsj9-Lg6xJzffZIJIIBiwftc"
+              />
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col">
+              <h3 class="font-h3 text-h3 text-on-surface mb-2 line-clamp-1">
+                Navy Blue Knit Scarf
+              </h3>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-1"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >location_on</span
+                >
+                <span class="line-clamp-1">Campus Quad Benches</span>
+              </div>
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-auto"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >calendar_today</span
+                >
+                <span>Oct 20, 2023</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="mt-stack-lg flex justify-center">
+          <button
+            class="border border-outline text-on-surface font-label-md text-label-md px-6 py-2 rounded hover:bg-surface-container-lowest transition-colors"
+          >
+            Load More Items
+          </button>
+        </div>
+      </section>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <footer
+      class="bg-slate-50 dark:bg-slate-950 full-width border-t border-slate-200 dark:border-slate-800 font-['Inter'] text-xs font-normal text-slate-600 dark:text-slate-400 transition-colors duration-200"
+    >
+      <div
+        class="flex flex-col md:flex-row justify-between items-center px-6 py-8 max-w-7xl mx-auto w-full gap-4"
+      >
+        <div class="text-lg font-semibold text-slate-700 dark:text-slate-300">
+          Wayfinder
+        </div>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200"
+            href="#"
+            >Privacy Policy</a
+          >
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200"
+            href="#"
+            >Terms of Service</a
+          >
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200"
+            href="#"
+            >Help Center</a
+          >
+          <a
+            class="text-slate-500 dark:text-slate-400 hover:underline hover:text-slate-800 dark:hover:text-slate-200"
+            href="#"
+            >Contact Support</a
+          >
+        </div>
+        <div class="text-center md:text-right">
+          © 2024 Wayfinder Lost &amp; Found. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

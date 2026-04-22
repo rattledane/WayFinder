@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wayfinder - Manage Items</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-background": "#191c1e",
+                            "surface-dim": "#d8dadc",
+                            "surface-bright": "#f7f9fb",
+                            "tertiary-container": "#612f00",
+                            "surface-container-low": "#f2f4f6",
+                            "outline-variant": "#c4c6cd",
+                            "inverse-primary": "#b5c8df",
+                            "on-tertiary-fixed-variant": "#713700",
+                            "secondary-fixed-dim": "#ffb961",
+                            "surface-container-highest": "#e0e3e5",
+                            "surface-container-high": "#e6e8ea",
+                            "surface-variant": "#e0e3e5",
+                            "on-error": "#ffffff",
+                            "tertiary-fixed-dim": "#ffb783",
+                            "surface-tint": "#4e6073",
+                            "secondary": "#865300",
+                            "tertiary": "#411d00",
+                            "surface-container-lowest": "#ffffff",
+                            "surface": "#f7f9fb",
+                            "on-secondary-fixed-variant": "#663e00",
+                            "on-primary-fixed-variant": "#36485b",
+                            "on-primary": "#ffffff",
+                            "background": "#f7f9fb",
+                            "outline": "#74777d",
+                            "on-secondary-fixed": "#2b1700",
+                            "on-secondary-container": "#694000",
+                            "primary-fixed": "#d1e4fb",
+                            "on-tertiary-container": "#f78b30",
+                            "on-primary-fixed": "#091d2e",
+                            "on-primary-container": "#96a9be",
+                            "inverse-on-surface": "#eff1f3",
+                            "primary": "#162839",
+                            "on-secondary": "#ffffff",
+                            "secondary-fixed": "#ffddb9",
+                            "on-tertiary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "inverse-surface": "#2d3133",
+                            "primary-fixed-dim": "#b5c8df",
+                            "on-tertiary-fixed": "#301400",
+                            "error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcc5",
+                            "secondary-container": "#fea520",
+                            "on-error-container": "#93000a",
+                            "primary-container": "#2c3e50",
+                            "on-surface-variant": "#43474c",
+                            "on-surface": "#191c1e",
+                            "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "stack-sm": "8px",
+                            "unit": "8px",
+                            "margin-desktop": "32px",
+                            "margin-mobile": "16px",
+                            "container-max": "1280px",
+                            "stack-md": "16px",
+                            "gutter": "24px",
+                            "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                            "label-sm": ["Inter"],
+                            "label-md": ["Inter"],
+                            "h2": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "h3": ["Inter"],
+                            "body-md": ["Inter"],
+                            "h1": ["Inter"],
+                            "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "500" }],
+                            "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "h3": ["24px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-inter text-sm font-medium no-shadow hidden md:flex flex-col gap-2 p-4 h-screen z-50">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-xl overflow-hidden">
+<img alt="Wayfinder Logo" class="w-full h-full object-cover" data-alt="Minimalist abstract blue and white geometric logo design for a wayfinding application" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKeBf8JkX4FnBBg1KLAvQZ44MmOuw_1e8OqPlH-l1PyBzvxl-HWrKXCmSMl2MG3NkZykCyjrxhOdHuqdvR2HxMHZdm6qqZ2zzjMbfdk6TiIZ_02HP6xESiymB4WIYh7v2HJJFEY9yffw1ZWZLiPplQOp-K5eZlmI7uucsvza3_Mb2UH5v6sbb6PFTvBWTzxXFanf0zOcyFNplMb8DIM604-8bWg6jCrJFxAn4lz0OfhDJVYWAAEBAkbQw55p7H6MhEIeF5oedO3jY"/>
+</div>
+<div>
+<h1 class="text-2xl font-black text-slate-800 dark:text-slate-100">Wayfinder</h1>
+<span class="text-xs text-slate-500">Admin Portal</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white font-bold hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Manage Items
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<!-- CTA -->
+<div class="mt-auto mb-4">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Report New Item
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all cursor-pointer active:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto flex flex-col gap-stack-lg min-h-screen">
+<!-- Page Header -->
+<header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-surface-container-high pb-6">
+<div>
+<h1 class="font-h1 text-on-background">Manage Items</h1>
+<p class="font-body-md text-on-surface-variant mt-2">View, filter, and manage all reported lost and found items.</p>
+</div>
+<button class="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-6 py-3 rounded-lg font-label-md flex items-center gap-2 transition-colors min-h-[44px] whitespace-nowrap shadow-sm hover:shadow-md">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                Add New Item
+            </button>
+</header>
+<!-- Filter Bar (Bento-style card) -->
+<section class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+<!-- Search -->
+<div class="md:col-span-4 lg:col-span-5">
+<label class="block font-label-sm text-on-surface-variant mb-2">Search</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-on-surface transition-colors placeholder:text-outline/70" placeholder="Search by ID, name, or reporter..." type="text"/>
+</div>
+</div>
+<!-- Category Dropdown -->
+<div class="md:col-span-3 lg:col-span-2">
+<label class="block font-label-sm text-on-surface-variant mb-2">Category</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2.5 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-on-surface appearance-none transition-colors">
+<option value="">All Categories</option>
+<option value="electronics">Electronics</option>
+<option value="stationery">Stationery</option>
+<option value="clothing">Clothing</option>
+<option value="others">Others</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Status Dropdown -->
+<div class="md:col-span-3 lg:col-span-2">
+<label class="block font-label-sm text-on-surface-variant mb-2">Status</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2.5 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-on-surface appearance-none transition-colors">
+<option value="">All Statuses</option>
+<option value="pending">Pending</option>
+<option value="active">Active</option>
+<option value="resolved">Resolved</option>
+<option value="archived">Archived</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Date Range (Simplified) -->
+<div class="md:col-span-4 lg:col-span-2">
+<label class="block font-label-sm text-on-surface-variant mb-2">Date Range</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-on-surface transition-colors" placeholder="Select dates" type="text"/>
+</div>
+</div>
+<!-- Clear Filters Button -->
+<div class="md:col-span-12 lg:col-span-1 flex justify-end">
+<button class="h-[44px] px-4 rounded-lg font-label-sm text-on-surface-variant hover:text-primary hover:bg-primary-fixed transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">clear_all</span>
+<span class="lg:hidden">Clear Filters</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Items Table Container (Glassmorphism inspired clean look) -->
+<section class="bg-surface-container-lowest border border-surface-container-highest rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden flex-1 flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container-highest">
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[5%]">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[10%]">Item ID</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[30%]">Item Name</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[15%]">Category</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[15%]">Date Reported</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[15%]">Status</th>
+<th class="py-4 px-6 font-label-sm text-on-surface-variant w-[10%] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high font-body-sm">
+<!-- Row 1: Active -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-6 font-medium text-on-surface">#WF-8924</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="Black Wireless Headphones" class="w-10 h-10 rounded-lg object-cover border border-surface-container-high" data-alt="Close up of black wireless over-ear headphones resting on a clean white surface with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD009F5KPa81cJkfARvV5wZxKjc2WCka2rsXZ4zizpaJsvzy7LgNOkSJ8fuHx4GXQcPH1gDCLPFebSOybEAQlpcChjNAlRLyPYhpJIqjbrOrLgG-5s-NrhItJVV6rvjBIPZhPw-d8zHjkb4KbLWFCY4EHdS01_7oSifgiOgOL5YqOfmb1C3byeXP4qmmQPMqn5sf9uxo5v8Idi9BEN6GotkXjdjPW4Q2dwve0Pyj-jLD_g1TyQdEqmm_RhF1FUul1LQjTRE4b_9XyM"/>
+<span class="font-medium text-on-surface truncate max-w-[200px]">Sony WH-1000XM4 Headphones</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Electronics</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">Active</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Pending -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-6 font-medium text-on-surface">#WF-8925</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="Blue Backpack" class="w-10 h-10 rounded-lg object-cover border border-surface-container-high" data-alt="Minimalist blue canvas backpack isolated on a light gray background with soft diffused lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJIQUng6462mQ3qe4GkB7JjwyNow1wG8VDs3O4Zgaq32xDnNCWnzZ0E83qgFXDcYtnNBBIEoJJqmqDiPtyqEovQ8pL6Vw57mhytY174scVZrS3SrU98tjB4nVAvfKvkc6V8FfFR07Ekal5fxFSWKMvTw9DxM3Z8nhu0eH2QIqXzTNAJDx8Rg41WC-WkKphPoU7c9wBWxj4MlsDvv3D9ezfw8oim7tNJZFh-ZbuYawKWgpOMRrGdgTvT6p7QIDQnPzqAhNOdrKqB-Q"/>
+<span class="font-medium text-on-surface truncate max-w-[200px]">North Face Blue Backpack</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Accessories</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 25, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-fixed text-on-secondary-fixed">Pending</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Resolved -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-6 font-medium text-on-surface">#WF-8926</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<span class="font-medium text-on-surface truncate max-w-[200px]">Calculus 101 Textbook</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Stationery</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 20, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-surface-container-highest text-on-surface-variant border border-outline-variant/30">Resolved</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Active -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-6 font-medium text-on-surface">#WF-8927</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="Silver Keys" class="w-10 h-10 rounded-lg object-cover border border-surface-container-high" data-alt="A set of silver keys on a plain ring resting on a clean minimalist surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX31yRCNcgnhCVdut7kR3YP3NtySaOVtj3ZKEDKwEvjZ4NU6XM4SQWgmU3Wh9O9_ycn31XFxjz_eqmCXcfs2l72U2gXbHcL3JhwUavvRz3-uNQUP6uIoIPTVdPVz8kgab2txI9f2jteWs2Zyb0ZUNXxavmph0mLBfbAlOzNQRKg2NiR3H2t6FleoctwSOM_h0WRC2GV3-dPO9345_e_9sc2MaMMMElkvLN9_rwTAyHfQEFa3PQf7kMDJzxEfyAVP3j4YuS4V9_nfc"/>
+<span class="font-medium text-on-surface truncate max-w-[200px]">Dorm Room Keys</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Others</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 26, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">Active</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="border-t border-surface-container-highest p-4 flex items-center justify-between bg-surface-container-lowest mt-auto">
+<span class="font-body-sm text-on-surface-variant">Showing 1 to 4 of 24 entries</span>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-sm transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-sm transition-colors">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant font-label-sm">...</span>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>
